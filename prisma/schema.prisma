@@ -1,0 +1,145 @@
+// SQLite para desarrollo. Para PostgreSQL: provider = "postgresql", DATABASE_URL de Postgres,
+// (opcional) Float -> Decimal y String de role/status/type -> enums. Luego regenerar la migracion.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  slug     String    @unique
+  products Product[]
+}
+
+model Product {
+  id               String         @id @default(cuid())
+  name             String
+  description      String
+  price            Float
+  stock            Int
+  discountPercent  Int            @default(0) // 0-100
+  discountStartsAt DateTime?
+  discountEndsAt   DateTime?
+  categoryId       String
+  category         Category       @relation(fields: [categoryId], references: [id])
+  images           ProductImage[]
+  cartItems        CartItem[]
+  orderItems       OrderItem[]
+  createdAt        DateTime       @default(now())
+
+  @@index([categoryId])
+  @@index([name])
+}
+
+// Solo metadatos: el binario vive en el almacenamiento externo (ImageStorage).
+model ProductImage {
+  id         String  @id @default(cuid())
+  productId  String
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url        String
+  storageKey String
+  alt        String?
+  position   Int     @default(0)
+
+  @@index([productId, position])
+}
+
+// role: 'CUSTOMER' | 'ADMIN'
+model User {
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  passwordHash  String
+  role          String         @default("CUSTOMER")
+  createdAt     DateTime       @default(now())
+  orders        Order[]
+  cart          Cart?
+  refreshTokens RefreshToken[]
+}
+
+// Refresh token opaco: solo se guarda su hash (sha256). familyId agrupa la cadena de rotacion.
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  familyId  String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+// type: 'PERCENT' | 'FIXED'
+model Coupon {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  type        String
+  value       Float
+  minSubtotal Float?
+  maxUses     Int?
+  usedCount   Int       @default(0)
+  expiresAt   DateTime?
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+}
+
+model Cart {
+  id         String     @id @default(cuid())
+  userId     String     @unique
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  couponCode String?
+  items      CartItem[]
+  updatedAt  DateTime   @updatedAt
+}
+
+model CartItem {
+  id        String  @id @default(cuid())
+  cartId    String
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int
+
+  @@unique([cartId, productId])
+}
+
+// status: 'PENDING' | 'PAID' | 'SHIPPED' | 'CANCELLED'
+model Order {
+  id              String      @id @default(cuid())
+  userId          String
+  user            User        @relation(fields: [userId], references: [id])
+  status          String      @default("PENDING")
+  subtotal        Float
+  discountTotal   Float
+  couponCode      String? // snapshot del cupon aplicado
+  total           Float
+  shippingAddress String?
+  createdAt       DateTime    @default(now())
+  items           OrderItem[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String
+  product        Product @relation(fields: [productId], references: [id])
+  name           String // snapshot
+  quantity       Int
+  unitPrice      Float // snapshot precio de lista
+  finalUnitPrice Float // snapshot precio con descuento de producto
+
+  @@index([orderId])
+  @@index([productId])
+}

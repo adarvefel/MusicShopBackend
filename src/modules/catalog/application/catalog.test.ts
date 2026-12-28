@@ -4,10 +4,11 @@ import { computeFinalPrice, effectiveDiscountPercent } from '../domain/pricing';
 import type { CatalogRepository } from '../domain/catalog-repository';
 import type { Product } from '../domain/entities';
 
-const cat = { id: 'c1', name: 'Guitarras', slug: 'guitarras' };
+const cat = { id: 'c1', name: 'Guitarras', slug: 'guitarras', icon: '', color: '', photoUrl: '' };
 const prod: Product = {
   id: 'p1', name: 'Strat', description: 'd', price: 1, finalPrice: 1, discountPercent: 0,
   discountStartsAt: null, discountEndsAt: null, stock: 1, images: [], imageUrl: '', category: cat,
+  createdAt: new Date('2026-01-01T00:00:00Z'), updatedAt: new Date('2026-01-02T00:00:00Z'),
 };
 
 const repo = {

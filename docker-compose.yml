@@ -1,0 +1,17 @@
+# OPCIONAL: solo para quien prefiera Postgres en contenedor (no hace falta para SQLite).
+# docker compose up -d   ->   DATABASE_URL="postgresql://musicshop:<password>@localhost:5432/musicshop?schema=public"
+# Si ya tienes Postgres local en el 5432, cambia el puerto del host (p. ej. "5433:5432").
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: musicshop
+      POSTGRES_DB: musicshop
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD (por ejemplo en un archivo .env junto a este compose)}
+    ports:
+      - "127.0.0.1:5432:5432" # solo accesible desde esta maquina
+    volumes:
+      - musicshop-pgdata:/var/lib/postgresql/data
+volumes:
+  musicshop-pgdata:

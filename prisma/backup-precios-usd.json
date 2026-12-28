@@ -1,0 +1,112 @@
+{
+  "products": [
+    {
+      "id": "cmwxutiga0005vyocjhp2x5rd",
+      "name": "Fender Player Stratocaster",
+      "price": 849.99
+    },
+    {
+      "id": "cmwxutigf0009vyoci2quqnmy",
+      "name": "Gibson Les Paul Standard 50s",
+      "price": 2499
+    },
+    {
+      "id": "cmwxutigj000dvyocc7ubr1p6",
+      "name": "Yamaha FG800 Acustica",
+      "price": 229
+    },
+    {
+      "id": "cmwxutigo000hvyockfi1hhcm",
+      "name": "Ibanez GRX70QA Electrica",
+      "price": 279.99
+    },
+    {
+      "id": "cmwxutigs000lvyocye5ij2qm",
+      "name": "Yamaha P-45 Piano Digital",
+      "price": 549
+    },
+    {
+      "id": "cmwxutigw000pvyocd87pn90o",
+      "name": "Korg Kronos 88 Workstation",
+      "price": 3999
+    },
+    {
+      "id": "cmwxutih0000tvyocrpcna7nz",
+      "name": "Roland FP-30X",
+      "price": 699
+    },
+    {
+      "id": "cmwxutih4000xvyocpv8c44ga",
+      "name": "Pearl Export EXX Bateria 5 piezas",
+      "price": 899
+    },
+    {
+      "id": "cmwxutih80011vyocpng7dct0",
+      "name": "Roland TD-1DMK Bateria Electronica",
+      "price": 749
+    },
+    {
+      "id": "cmwxutihn0015vyocn429wfdz",
+      "name": "Zildjian A Custom Pack de Platillos",
+      "price": 799
+    },
+    {
+      "id": "cmwxutihr0019vyoc1nz8zl7m",
+      "name": "Cuerdas D'Addario EXL110 (juego)",
+      "price": 7.99
+    },
+    {
+      "id": "cmwxutihx001dvyocqqw7xao6",
+      "name": "Afinador Boss TU-3 de Pedal",
+      "price": 109
+    },
+    {
+      "id": "cmwxutii2001hvyocb0yexgys",
+      "name": "Puas Dunlop Tortex (pack de 12)",
+      "price": 5.49
+    },
+    {
+      "id": "cmx2huh5v001bvytw38zqfl90",
+      "name": "Vinilo de Travis Scoot",
+      "price": 20
+    }
+  ],
+  "coupons": [
+    {
+      "id": "cmwxutii7001kvyocqsidj73p",
+      "code": "WELCOME10",
+      "type": "PERCENT",
+      "value": 10,
+      "minSubtotal": null,
+      "maxUses": null,
+      "usedCount": 0,
+      "expiresAt": null,
+      "active": true,
+      "createdAt": "2026-11-26T17:56:34.159Z"
+    },
+    {
+      "id": "cmwxutiib001lvyocs83sd1j5",
+      "code": "SAVE50",
+      "type": "FIXED",
+      "value": 50,
+      "minSubtotal": 300,
+      "maxUses": 100,
+      "usedCount": 0,
+      "expiresAt": "2026-12-26T17:56:34.087Z",
+      "active": true,
+      "createdAt": "2026-11-26T17:56:34.163Z"
+    },
+    {
+      "id": "cmwxutiie001mvyocobxyulwn",
+      "code": "EXPIRED20",
+      "type": "PERCENT",
+      "value": 20,
+      "minSubtotal": null,
+      "maxUses": null,
+      "usedCount": 0,
+      "expiresAt": "2025-01-01T00:00:00.000Z",
+      "active": true,
+      "createdAt": "2026-11-26T17:56:34.166Z"
+    }
+  ]
+}

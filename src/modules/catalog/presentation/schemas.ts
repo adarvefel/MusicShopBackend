@@ -43,6 +43,13 @@ export const registerImageSchema = z.object({
 export const createCategorySchema = z.object({
   name: z.string().trim().min(1).max(100),
   slug: z.string().trim().min(1).max(100).optional(),
+  // Un dibujo incluido, o la URL http(s) de una imagen subida por el admin.
+  icon: z
+    .union([z.enum(['', 'vinyl', 'guitar', 'drum', 'keyboard', 'headphones', 'mic', 'amp']), z.string().max(2000).url().regex(/^https?:\/\//)])
+    .optional(),
+  color: z.string().regex(/^(#[0-9a-fA-F]{6})?$/).optional(),
+  // Foto de fondo subida por el admin; '' = que el front la adivine por el nombre/slug.
+  photoUrl: z.union([z.literal(''), z.string().max(2000).url().regex(/^https?:\/\//)]).optional(),
 });
 export const updateCategorySchema = createCategorySchema.partial();
 
@@ -59,6 +66,8 @@ export const toProductDto = (p: Product) => ({
   images: p.images.map(({ id, url, storageKey, position }) => ({ id, url, storageKey, position })),
   imageUrl: p.imageUrl,
   category: p.category,
+  createdAt: p.createdAt.toISOString(),
+  updatedAt: p.updatedAt.toISOString(),
 });
 
 export const toPageDto = (p: Page<Product>) => ({ ...p, items: p.items.map(toProductDto) });

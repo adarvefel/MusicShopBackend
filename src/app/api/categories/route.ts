@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 import { createCategorySchema, getCatalog } from '@/modules/catalog';
-import { handle, parseBody, respond } from '@/shared/http';
+import { handle, parseBody, respondWithEtag } from '@/shared/http';
 import { requireAdmin } from '../_lib/auth';
 
 export const dynamic = 'force-dynamic';
 
-export function GET() {
-  return handle(async () => respond(await getCatalog().listCategories.execute()));
+export function GET(req: Request) {
+  return handle(async () => respondWithEtag(req, await getCatalog().listCategories.execute()));
 }
 
 export function POST(req: Request) {

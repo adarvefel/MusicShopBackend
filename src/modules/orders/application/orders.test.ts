@@ -64,9 +64,9 @@ describe('CancelOrder / GetOrder / UpdateOrderStatus', () => {
     expect(!r.ok && r.error.code).toBe('NOT_FOUND');
   });
 
-  it('admin: no permite cambiar un pedido cancelado y delega cambios validos', async () => {
-    const bad = await new UpdateOrderStatus(repoOf(order({ status: 'CANCELLED' }))).execute('o1', 'PAID');
-    expect(!bad.ok && bad.error.code).toBe('CONFLICT');
+  it('admin: permite reactivar un pedido cancelado y delega cambios validos', async () => {
+    const reactivated = await new UpdateOrderStatus(repoOf(order({ status: 'CANCELLED' }))).execute('o1', 'PAID');
+    expect(reactivated.ok).toBe(true);
     const repo = repoOf(order());
     const good = await new UpdateOrderStatus(repo).execute('o1', 'PAID');
     expect(good.ok && good.value.status).toBe('PAID');

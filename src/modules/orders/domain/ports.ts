@@ -14,6 +14,12 @@ export interface OrderRepository {
   updateStatus(id: string, status: OrderStatus): Promise<Order>;
 }
 
+/** Notificaciones (correo) al cliente. Best-effort: las implementaciones no deben lanzar. */
+export interface OrderNotifier {
+  created(order: Order): Promise<void>;
+  statusChanged(order: Order): Promise<void>;
+}
+
 export interface CartGateway {
   getPricedCart(userId: string): Promise<Result<PricedCart>>;
 }

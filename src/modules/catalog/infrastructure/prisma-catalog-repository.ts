@@ -34,7 +34,9 @@ const toProduct = (r: Row, now = new Date()): Product => {
     stock: r.stock,
     images,
     imageUrl: images[0]?.url ?? '',
-    category: { id: r.category.id, name: r.category.name, slug: r.category.slug },
+    category: { id: r.category.id, name: r.category.name, slug: r.category.slug, icon: r.category.icon, color: r.category.color, photoUrl: r.category.photoUrl },
+    createdAt: r.createdAt,
+    updatedAt: r.updatedAt,
   };
 };
 
@@ -123,25 +125,25 @@ export class PrismaCatalogRepository implements CatalogRepository {
   }
 
   findCategories(): Promise<Category[]> {
-    return this.db.category.findMany({ select: { id: true, name: true, slug: true }, orderBy: { name: 'asc' } });
+    return this.db.category.findMany({ select: { id: true, name: true, slug: true, icon: true, color: true, photoUrl: true }, orderBy: { name: 'asc' } });
   }
 
   findCategoryById(id: string): Promise<Category | null> {
-    return this.db.category.findUnique({ where: { id }, select: { id: true, name: true, slug: true } });
+    return this.db.category.findUnique({ where: { id }, select: { id: true, name: true, slug: true, icon: true, color: true, photoUrl: true } });
   }
 
-  async createCategory(data: { name: string; slug: string }): Promise<Category> {
+  async createCategory(data: Omit<Category, 'id'>): Promise<Category> {
     try {
-      return await this.db.category.create({ data, select: { id: true, name: true, slug: true } });
+      return await this.db.category.create({ data, select: { id: true, name: true, slug: true, icon: true, color: true, photoUrl: true } });
     } catch (e) {
       if (isPrismaError(e, 'P2002')) throw new AppError('CONFLICT', 'Category name or slug already exists');
       throw e;
     }
   }
 
-  async updateCategory(id: string, data: Partial<{ name: string; slug: string }>): Promise<Category | null> {
+  async updateCategory(id: string, data: Partial<Omit<Category, 'id'>>): Promise<Category | null> {
     try {
-      return await this.db.category.update({ where: { id }, data, select: { id: true, name: true, slug: true } });
+      return await this.db.category.update({ where: { id }, data, select: { id: true, name: true, slug: true, icon: true, color: true, photoUrl: true } });
     } catch (e) {
       if (isPrismaError(e, 'P2025')) return null;
       if (isPrismaError(e, 'P2002')) throw new AppError('CONFLICT', 'Category name or slug already exists');

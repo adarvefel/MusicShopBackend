@@ -1,7 +1,7 @@
 // API publica del modulo users (auth + usuarios) + composition root.
 import { prisma } from '@/shared/db/prisma';
 import { getConfig } from '@/shared/config';
-import { AuthenticateUser, LoginUser, LogoutUser, RefreshSession, RegisterUser, SessionIssuer } from './application/use-cases';
+import { AuthenticateUser, GetUserById, LoginUser, LogoutUser, RefreshSession, RegisterUser, SessionIssuer } from './application/use-cases';
 import { BcryptHasher } from './infrastructure/bcrypt-hasher';
 import { JwtAccessTokenService, Sha256OpaqueTokens } from './infrastructure/jwt-token-service';
 import { PrismaRefreshTokenRepository } from './infrastructure/prisma-refresh-token-repository';
@@ -9,7 +9,7 @@ import { PrismaUserRepository } from './infrastructure/prisma-user-repository';
 
 export type { Role, User } from './domain/entities';
 export type { Session } from './application/use-cases';
-export { loginSchema, refreshBodySchema, registerSchema, toAuthDto, toUserDto } from './presentation/schemas';
+export { loginSchema, registerSchema, toAuthDto, toUserDto } from './presentation/schemas';
 
 let cached: ReturnType<typeof build> | undefined;
 
@@ -27,6 +27,7 @@ function build() {
     refresh: new RefreshSession(users, opaque, refreshRepo, sessions),
     logout: new LogoutUser(opaque, refreshRepo),
     authenticate: new AuthenticateUser(users, access),
+    getById: new GetUserById(users),
   };
 }
 

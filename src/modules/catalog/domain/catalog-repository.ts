@@ -14,8 +14,8 @@ export interface CatalogRepository {
 
   findCategories(): Promise<Category[]>;
   findCategoryById(id: string): Promise<Category | null>;
-  createCategory(data: { name: string; slug: string }): Promise<Category>;
-  updateCategory(id: string, data: Partial<{ name: string; slug: string }>): Promise<Category | null>;
+  createCategory(data: Omit<Category, 'id'>): Promise<Category>;
+  updateCategory(id: string, data: Partial<Omit<Category, 'id'>>): Promise<Category | null>;
   /** Lanza CONFLICT si tiene productos. Devuelve false si no existe. */
   deleteCategory(id: string): Promise<boolean>;
 }

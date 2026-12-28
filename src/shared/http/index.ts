@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { ZodError, type ZodTypeAny, type z } from 'zod';
 import { AppError } from '../errors';
@@ -55,4 +56,17 @@ export async function parseBody<S extends ZodTypeAny>(req: Request, schema: S): 
     throw new AppError('VALIDATION_ERROR', 'Body must be valid JSON');
   }
   return schema.parse(json);
+}
+
+/**
+ * Respuesta con validacion por ETag: el navegador siempre pregunta, y si no cambio recibe 304 sin cuerpo.
+ * Nunca sirve datos viejos (a diferencia de max-age) y ahorra ancho de banda.
+ */
+export function respondWithEtag<T>(req: Request, result: Result<T>): NextResponse {
+  if (!result.ok) return errorResponse(result.error);
+  const body = JSON.stringify(result.value);
+  const etag = `"${createHash('sha1').update(body).digest('base64url')}"`;
+  const headers = { ETag: etag, 'Cache-Control': 'no-cache' };
+  if (req.headers.get('if-none-match') === etag) return new NextResponse(null, { status: 304, headers });
+  return new NextResponse(body, { status: 200, headers: { ...headers, 'Content-Type': 'application/json' } });
 }

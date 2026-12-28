@@ -1,7 +1,7 @@
 import { AppError } from '@/shared/errors';
 import { err, ok, type Result } from '@/shared/result';
 import type { Order, OrderStatus } from '../domain/entities';
-import type { CartGateway, OrderRepository } from '../domain/ports';
+import type { CartGateway, OrderNotifier, OrderRepository } from '../domain/ports';
 
 const notFound = () => err(new AppError('NOT_FOUND', 'Order not found'));
 
@@ -25,6 +25,7 @@ export class CreateOrderFromCart {
   constructor(
     private readonly orders: OrderRepository,
     private readonly carts: CartGateway,
+    private readonly notifier?: OrderNotifier,
   ) {}
 
   async execute(input: { userId: string; shippingAddress?: string }): Promise<Result<Order>> {
@@ -32,13 +33,13 @@ export class CreateOrderFromCart {
     if (!cart.ok) return cart;
     if (cart.value.items.length === 0) return err(new AppError('VALIDATION_ERROR', 'Cart is empty'));
     try {
-      return ok(
-        await this.orders.createFromCart({
-          userId: input.userId,
-          shippingAddress: input.shippingAddress ?? null,
-          ...cart.value,
-        }),
-      );
+      const created = await this.orders.createFromCart({
+        userId: input.userId,
+        shippingAddress: input.shippingAddress ?? null,
+        ...cart.value,
+      });
+      await this.notifier?.created(created);
+      return ok(created);
     } catch (e) {
       if (e instanceof AppError) return err(e);
       throw e;
@@ -47,12 +48,17 @@ export class CreateOrderFromCart {
 }
 
 export class CancelOrder {
-  constructor(private readonly orders: OrderRepository) {}
+  constructor(
+    private readonly orders: OrderRepository,
+    private readonly notifier?: OrderNotifier,
+  ) {}
   async execute(userId: string, id: string): Promise<Result<Order>> {
     const o = await this.orders.findById(id);
     if (!o || o.userId !== userId) return notFound();
     if (o.status !== 'PENDING') return err(new AppError('CONFLICT', 'Only PENDING orders can be cancelled'));
-    return ok(await this.orders.updateStatus(id, 'CANCELLED'));
+    const updated = await this.orders.updateStatus(id, 'CANCELLED');
+    await this.notifier?.statusChanged(updated);
+    return ok(updated);
   }
 }
 
@@ -64,12 +70,23 @@ export class ListAllOrders {
 }
 
 export class UpdateOrderStatus {
-  constructor(private readonly orders: OrderRepository) {}
+  constructor(
+    private readonly orders: OrderRepository,
+    private readonly notifier?: OrderNotifier,
+  ) {}
   async execute(id: string, status: OrderStatus): Promise<Result<Order>> {
     const o = await this.orders.findById(id);
     if (!o) return notFound();
-    if (o.status === 'CANCELLED') return err(new AppError('CONFLICT', 'Cancelled orders cannot change status'));
     if (o.status === status) return ok(o);
-    return ok(await this.orders.updateStatus(id, status));
+    // Un admin puede reactivar un pedido cancelado por error: el repositorio vuelve a reservar stock y cupon.
+    let updated: Order;
+    try {
+      updated = await this.orders.updateStatus(id, status);
+    } catch (e) {
+      if (e instanceof AppError) return err(e);
+      throw e;
+    }
+    await this.notifier?.statusChanged(updated);
+    return ok(updated);
   }
 }

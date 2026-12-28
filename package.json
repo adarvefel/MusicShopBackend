@@ -3,15 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3000",
-    "build": "next build",
-    "start": "next start -p 3000",
-    "test": "vitest run",
-    "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev",
-    "db:deploy": "prisma migrate deploy",
-    "db:seed": "tsx prisma/seed.ts",
-    "db:reset": "prisma migrate reset"
+    "dev": "node scripts/db-provider.mjs ensure && next dev -p 3000",
+    "build": "node scripts/db-provider.mjs ensure && next build",
+    "start": "node scripts/db-provider.mjs ensure && next start -p 3000",
+    "test": "node scripts/db-provider.mjs ensure && vitest run",
+    "postinstall": "node scripts/db-provider.mjs ensure || exit 0",
+    "db:provider": "node scripts/db-provider.mjs print",
+    "db:sync": "node scripts/db-provider.mjs sync",
+    "db:check": "node scripts/db-provider.mjs check",
+    "db:generate": "node scripts/db-provider.mjs prisma generate",
+    "db:migrate": "node scripts/db-provider.mjs prisma migrate dev",
+    "db:deploy": "node scripts/db-provider.mjs prisma migrate deploy",
+    "db:seed": "node scripts/db-provider.mjs ensure && tsx prisma/seed.ts",
+    "db:seed:extra": "node scripts/db-provider.mjs ensure && tsx prisma/seed-extra.ts",
+    "db:reset": "node scripts/db-provider.mjs prisma migrate reset"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

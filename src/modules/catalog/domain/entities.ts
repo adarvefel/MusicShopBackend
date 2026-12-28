@@ -2,6 +2,11 @@ export interface Category {
   id: string;
   name: string;
   slug: string;
+  /** Dibujo y color elegidos por el admin; '' = el front decide por el slug. */
+  icon: string;
+  color: string;
+  /** Foto de fondo de la tarjeta en el inicio; '' = el front la adivina por el nombre/slug. */
+  photoUrl: string;
 }
 
 export interface ProductImage {
@@ -28,6 +33,8 @@ export interface Product {
   /** Imagen principal (primera por posicion) o '' si no hay. */
   imageUrl: string;
   category: Category;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export type ProductSort = 'name' | 'price_asc' | 'price_desc' | 'newest';

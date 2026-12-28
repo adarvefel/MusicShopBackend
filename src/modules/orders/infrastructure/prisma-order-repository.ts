@@ -57,10 +57,13 @@ export class PrismaOrderRepository implements OrderRepository {
       }
       if (order.couponCode) {
         const c = await tx.coupon.findUnique({ where: { code: order.couponCode } });
-        if (!c || !c.active || (c.maxUses !== null && c.usedCount >= c.maxUses)) {
-          throw new AppError('COUPON_INVALID', 'Coupon is no longer valid');
-        }
-        await tx.coupon.update({ where: { id: c.id }, data: { usedCount: { increment: 1 } } });
+        if (!c || !c.active) throw new AppError('COUPON_INVALID', 'Coupon is no longer valid');
+        // Incremento condicionado en la propia UPDATE: dos pedidos simultaneos no pueden pasar del limite.
+        const used = await tx.coupon.updateMany({
+          where: { id: c.id, active: true, ...(c.maxUses !== null ? { usedCount: { lt: c.maxUses } } : {}) },
+          data: { usedCount: { increment: 1 } },
+        });
+        if (used.count === 0) throw new AppError('COUPON_INVALID', 'Coupon is no longer valid');
       }
       const created = await tx.order.create({
         data: {
@@ -88,6 +91,10 @@ export class PrismaOrderRepository implements OrderRepository {
     return this.db.$transaction(async (tx) => {
       const current = await tx.order.findUnique({ where: { id }, include });
       if (!current) throw new AppError('NOT_FOUND', 'Order not found');
+      // "Reclama" la transicion: si otro admin cambio el estado entre la lectura y ahora, count es 0 y se aborta
+      // antes de tocar stock o cupon (evita devolver/descontar dos veces).
+      const claimed = await tx.order.updateMany({ where: { id, status: current.status }, data: { status } });
+      if (claimed.count === 0) throw new AppError('CONFLICT', 'Order status changed concurrently; reload and retry');
       if (status === 'CANCELLED' && current.status !== 'CANCELLED') {
         for (const i of current.items) {
           await tx.product.updateMany({ where: { id: i.productId }, data: { stock: { increment: i.quantity } } });
@@ -99,7 +106,20 @@ export class PrismaOrderRepository implements OrderRepository {
           });
         }
       }
-      return toOrder(await tx.order.update({ where: { id }, data: { status }, include }));
+      if (current.status === 'CANCELLED' && status !== 'CANCELLED') {
+        // Reactivacion por error de un admin: se vuelve a descontar el stock (falla si ya no alcanza) y el cupon.
+        for (const i of current.items) {
+          const res = await tx.product.updateMany({
+            where: { id: i.productId, stock: { gte: i.quantity } },
+            data: { stock: { decrement: i.quantity } },
+          });
+          if (res.count === 0) throw new AppError('INSUFFICIENT_STOCK', `Insufficient stock to reactivate: "${i.name}"`);
+        }
+        if (current.couponCode) {
+          await tx.coupon.updateMany({ where: { code: current.couponCode }, data: { usedCount: { increment: 1 } } });
+        }
+      }
+      return toOrder(await tx.order.findUniqueOrThrow({ where: { id }, include }));
     });
   }
 }

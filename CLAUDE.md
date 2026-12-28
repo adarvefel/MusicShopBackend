@@ -1,6 +1,6 @@
-# musicShop backend
+# Riffo Music backend
 
-API REST de musicShop (frontend Angular en http://localhost:4200). Next.js 15 (App Router, TypeScript) usado SOLO como servidor de route handlers bajo `/api` (sin UI). Monolito modular con Clean Architecture. Puerto 3000.
+API REST de Riffo Music (frontend Angular en http://localhost:4200). Next.js 15 (App Router, TypeScript) usado SOLO como servidor de route handlers bajo `/api` (sin UI). Monolito modular con Clean Architecture. Puerto 3000.
 
 Contrato de API (fuente de verdad compartida): `docs/api-contract.md` (copia de `C:\Users\PC\musicShop\docs\api-contract.md`; si cambias uno, actualiza ambos). Modelo de datos: `docs/DATABASE.md`.
 
@@ -26,7 +26,7 @@ src/
     presentation/          # schemas zod + mapeo a DTO
     index.ts               # API publica + composition root (getX() construye los casos de uso)
 ```
-Modulos: `catalog` (productos, categorias, imagenes, precio final), `users` (registro, login, refresh rotativo, logout, me, roles), `discounts` (cupones), `cart` (carrito persistido), `orders` (pedidos desde carrito, cancelacion, admin), `media` (puerto `ImageStorage`, hoy `LocalImageStorage` stub).
+Modulos: `catalog` (productos, categorias, imagenes, precio final), `users` (registro, login, refresh rotativo, logout, me, roles), `discounts` (cupones), `cart` (carrito persistido), `orders` (pedidos desde carrito, cancelacion, admin), `media` (puerto `ImageStorage`: Cloudinary firmado o almacenamiento local en disco), `notifications` (puerto `EmailSender`: Brevo o consola; `orders` lo usa via el puerto `OrderNotifier`).
 
 ## Reglas de capas (obligatorias)
 1. Dependencias hacia adentro: `presentation/infrastructure -> application -> domain`. `domain` no importa Prisma, Next, zod ni nada de infraestructura. `application` solo conoce `domain` y `shared`.
@@ -45,7 +45,7 @@ Modulos: `catalog` (productos, categorias, imagenes, precio final), `users` (reg
 - Imagenes: solo `url + storageKey` en BD. Para S3/Cloudinary crear otra implementacion de `ImageStorage` y cambiarla en `modules/media/index.ts`.
 
 ## BD
-Prisma + SQLite (`prisma/dev.db`). Ver `docs/DATABASE.md`. Cambios de esquema = nueva migracion (`npm run db:migrate -- --name x`), actualizar seed y DATABASE.md. SQLite -> `role/status/type` son String y los importes Float.
+Prisma con SQLite o PostgreSQL elegido por `DATABASE_URL` (`file:` / `postgresql://`). Modelo UNICO en `prisma/schema.template.prisma`; `npm run db:sync` genera `prisma/schema.prisma` (sqlite, migraciones en `prisma/migrations`) y `prisma/postgres/schema.prisma` (migraciones en `prisma/postgres/migrations`). No editar los generados. Cambio de esquema = editar template + una migracion por motor (ver `docs/DATABASE.md`) + `npm run db:check`. Mantener el modelo portable (sin enums/Json/@db.*). `role/status/type` son String y los importes Float.
 
 ## Convenciones
 - Tests unitarios junto al codigo (`*.test.ts`) con repos/puertos falsos; no usar BD real.

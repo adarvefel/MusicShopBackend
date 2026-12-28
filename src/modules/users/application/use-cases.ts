@@ -130,3 +130,11 @@ export class AuthenticateUser {
     return user ? ok(user) : unauthorized();
   }
 }
+
+/** Consulta de un usuario por id (la usa el modulo orders, via su API publica, para notificar por correo). */
+export class GetUserById {
+  constructor(private readonly users: UserRepository) {}
+  async execute(id: string): Promise<User | null> {
+    return this.users.findById(id);
+  }
+}

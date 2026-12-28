@@ -10,17 +10,13 @@ export const registerSchema = z.object({
 
 export const loginSchema = z.object({
   email: z.string().trim().email(),
-  password: z.string().min(1),
+  password: z.string().min(1).max(100),
 });
-
-/** Body opcional para clientes no-browser que no usan la cookie. */
-export const refreshBodySchema = z.object({ refreshToken: z.string().min(1).optional() }).default({});
 
 export const toUserDto = (u: User) => ({ id: u.id, name: u.name, email: u.email, role: u.role });
 
-/** register/login: el refresh token va en cookie y tambien en el body (clientes no-browser). */
+/** register/login: el refresh token viaja SOLO en la cookie httpOnly, nunca en el body (no es legible por JS). */
 export const toAuthDto = (s: Session) => ({
   user: toUserDto(s.user),
   accessToken: s.accessToken,
-  refreshToken: s.refreshToken,
 });

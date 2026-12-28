@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" width="1200" height="920" font-family="Segoe UI, system-ui, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs><rect width="1200" height="920" fill="#f8fafc"/><text x="600" y="48" font-size="28" fill="#0f172a" font-weight="700" text-anchor="middle">Riffo Music · Arquitectura del backend</text>
+<text x="600" y="74" font-size="15" fill="#64748b" font-weight="400" text-anchor="middle">Monolito modular con Clean Architecture</text>
+<rect x="430" y="100" width="340" height="68" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5" />
+<text x="600" y="131" font-size="16" fill="#be123c" font-weight="700" text-anchor="middle">Frontend Angular</text>
+<text x="600" y="152" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">http://localhost:4200</text>
+<path d="M600 170 V216" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
+<text x="614" y="198" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">HTTP /api · JSON · JWT</text>
+<rect x="40" y="220" width="1120" height="530" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="66" y="252" font-size="13" fill="#64748b" font-weight="700" text-anchor="start">BACKEND · Next.js 15 · localhost:3000</text>
+<rect x="300" y="268" width="260" height="56" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="430" y="293" font-size="16" fill="#334155" font-weight="700" text-anchor="middle">Middleware</text>
+<text x="430" y="314" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">CORS con credenciales</text>
+<rect x="640" y="268" width="260" height="56" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="770" y="293" font-size="16" fill="#334155" font-weight="700" text-anchor="middle">Route handlers</text>
+<text x="770" y="314" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">autorizan, validan y delegan</text>
+<path d="M562 296 H636" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
+<path d="M770 326 V358" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
+<rect x="66" y="362" width="1068" height="126" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+<text x="86" y="386" font-size="12" fill="#64748b" font-weight="700" text-anchor="start">MÓDULOS</text>
+<rect x="84" y="398" width="138" height="72" rx="14" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="153" y="431" font-size="16" fill="#3730a3" font-weight="700" text-anchor="middle">users</text>
+<text x="153" y="452" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">sesión y roles</text>
+<rect x="233" y="398" width="138" height="72" rx="14" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="302" y="431" font-size="16" fill="#3730a3" font-weight="700" text-anchor="middle">catalog</text>
+<text x="302" y="452" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">productos</text>
+<rect x="382" y="398" width="138" height="72" rx="14" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="451" y="431" font-size="16" fill="#3730a3" font-weight="700" text-anchor="middle">discounts</text>
+<text x="451" y="452" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">cupones</text>
+<rect x="531" y="398" width="138" height="72" rx="14" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="600" y="431" font-size="16" fill="#3730a3" font-weight="700" text-anchor="middle">cart</text>
+<text x="600" y="452" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">carrito</text>
+<rect x="680" y="398" width="138" height="72" rx="14" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="749" y="431" font-size="16" fill="#3730a3" font-weight="700" text-anchor="middle">orders</text>
+<text x="749" y="452" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">pedidos</text>
+<rect x="829" y="398" width="138" height="72" rx="14" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="898" y="431" font-size="16" fill="#3730a3" font-weight="700" text-anchor="middle">media</text>
+<text x="898" y="452" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">imágenes</text>
+<rect x="978" y="398" width="138" height="72" rx="14" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5" />
+<text x="1047" y="431" font-size="16" fill="#3730a3" font-weight="700" text-anchor="middle">notifications</text>
+<text x="1047" y="452" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">correos</text>
+<text x="86" y="522" font-size="12" fill="#64748b" font-weight="700" text-anchor="start">CAPAS DE CADA MÓDULO</text>
+<rect x="86" y="540" width="300" height="70" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+<text x="236" y="572" font-size="16" fill="#1d4ed8" font-weight="700" text-anchor="middle">presentation</text>
+<text x="236" y="593" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">esquemas zod y DTOs</text>
+<rect x="450" y="540" width="300" height="70" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5" />
+<text x="600" y="572" font-size="16" fill="#6d28d9" font-weight="700" text-anchor="middle">application</text>
+<text x="600" y="593" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">casos de uso → Result</text>
+<rect x="814" y="540" width="300" height="70" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5" />
+<text x="964" y="572" font-size="16" fill="#047857" font-weight="700" text-anchor="middle">domain</text>
+<text x="964" y="593" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">entidades, reglas y puertos</text>
+<rect x="450" y="652" width="664" height="70" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" />
+<text x="782" y="684" font-size="16" fill="#b45309" font-weight="700" text-anchor="middle">infrastructure</text>
+<text x="782" y="705" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">Prisma · JWT · bcrypt · Cloudinary · Brevo</text>
+<path d="M388 575 H446" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
+<path d="M752 575 H810" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
+<path d="M964 650 V614" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<text x="978" y="636" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">implementa los puertos</text>
+<text x="86" y="668" font-size="13" fill="#475569" font-weight="600" text-anchor="start">→  depende de</text>
+<text x="86" y="692" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">domain no conoce Prisma ni Next</text>
+<rect x="120" y="810" width="300" height="76" rx="14" fill="#ecfeff" stroke="#67e8f9" stroke-width="1.5" />
+<text x="270" y="845" font-size="16" fill="#0e7490" font-weight="700" text-anchor="middle">Base de datos</text>
+<text x="270" y="866" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">PostgreSQL</text>
+<rect x="450" y="810" width="300" height="76" rx="14" fill="#fdf4ff" stroke="#f0abfc" stroke-width="1.5" />
+<text x="600" y="845" font-size="16" fill="#a21caf" font-weight="700" text-anchor="middle">Imágenes</text>
+<text x="600" y="866" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">Cloudinary o disco local</text>
+<rect x="780" y="810" width="300" height="76" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" />
+<text x="930" y="845" font-size="16" fill="#c2410c" font-weight="700" text-anchor="middle">Correo</text>
+<text x="930" y="866" font-size="12" fill="#475569" font-weight="400" text-anchor="middle">Brevo o consola</text>
+<path d="M600 724 V780 H270 V806" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
+<path d="M600 724 V806" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" />
+<path d="M600 724 V780 H930 V806" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)" /></svg>

@@ -9,3 +9,6 @@ prisma/*.db
 next-env.d.ts
 *.tsbuildinfo
 coverage
+
+# imagenes subidas en desarrollo (almacenamiento local)
+/storage

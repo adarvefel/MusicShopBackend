@@ -86,17 +86,25 @@ export class RemoveProductImage {
 // ---- administracion de categorias
 export class CreateCategory {
   constructor(private readonly repo: CatalogRepository) {}
-  async execute(input: { name: string; slug?: string }): Promise<Result<Category>> {
+  async execute(input: { name: string; slug?: string; icon?: string; color?: string; photoUrl?: string }): Promise<Result<Category>> {
     const slug = slugify(input.slug ?? input.name);
     if (!slug) return err(new AppError('VALIDATION_ERROR', 'Invalid category slug'));
-    return ok(await this.repo.createCategory({ name: input.name.trim(), slug }));
+    return ok(
+      await this.repo.createCategory({ name: input.name.trim(), slug, icon: input.icon ?? '', color: input.color ?? '', photoUrl: input.photoUrl ?? '' }),
+    );
   }
 }
 
 export class UpdateCategory {
   constructor(private readonly repo: CatalogRepository) {}
-  async execute(id: string, input: { name?: string; slug?: string }): Promise<Result<Category>> {
-    const data: { name?: string; slug?: string } = {};
+  async execute(
+    id: string,
+    input: { name?: string; slug?: string; icon?: string; color?: string; photoUrl?: string },
+  ): Promise<Result<Category>> {
+    const data: { name?: string; slug?: string; icon?: string; color?: string; photoUrl?: string } = {};
+    if (input.icon !== undefined) data.icon = input.icon;
+    if (input.color !== undefined) data.color = input.color;
+    if (input.photoUrl !== undefined) data.photoUrl = input.photoUrl;
     if (input.name) data.name = input.name.trim();
     if (input.slug) data.slug = slugify(input.slug);
     const c = await this.repo.updateCategory(id, data);
